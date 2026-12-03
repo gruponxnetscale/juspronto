@@ -59,7 +59,7 @@
       return sb.auth.signInWithOtp({ email: email.trim().toLowerCase(), options: { shouldCreateUser: true } });
     },
     async confirmarCodigo(email, codigo) {
-      return sb.auth.verifyOtp({ email: email.trim().toLowerCase(), token: codigo.trim(), type: "email" });
+      return sb.auth.verifyOtp({ email: email.trim().toLowerCase(), token: String(codigo).replace(/\D/g, ""), type: "email" });
     },
     async definirSenha(senha) {
       return sb.auth.updateUser({ password: senha });
