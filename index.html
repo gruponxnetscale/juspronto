@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JusPronto · Instagram jurídico pronto com o Claude e o ChatGPT</title>
+<meta name="description" content="Configure o Claude com a base do seu escritório e crie planejamento, roteiros, legendas e artes profissionais para o Instagram, dentro das regras de publicidade da OAB.">
+<meta property="og:title" content="JusPronto · Instagram jurídico pronto com o Claude">
+<meta property="og:description" content="Planejamento, roteiros, legendas e artes para advogados, com IA e dentro do Provimento 205/2021.">
+<meta property="og:image" content="assets/img/arte-pensao.webp">
+<link rel="icon" href="assets/img/onblue-icone.png">
+<style>
+@font-face{font-family:Grotesk;src:url(assets/fonts/space-grotesk-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Grotesk;src:url(assets/fonts/space-grotesk-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Serif;src:url(assets/fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-style:italic;font-display:swap}
+@font-face{font-family:Serif;src:url(assets/fonts/instrument-serif-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Mono;src:url(assets/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Mono;src:url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{
+  --bg:#070708;--bg2:#0d0d10;--card:#111114;--line:#232329;--line2:#2e2e36;
+  --tx:#f3efe8;--mut:#a29d95;--dim:#6f6b66;
+  --or:#ff6a2b;--or2:#e8774a;--or3:#ffb38a;--orbg:rgba(255,106,43,.1);
+  --ok:#5fd39a;--no:#ff6b6b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 80%)}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.mono{font-family:Mono,monospace;letter-spacing:.08em;text-transform:uppercase}
+.tag{display:inline-flex;align-items:center;gap:10px;font:500 12.5px Mono,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--or3);border:1px solid rgba(255,106,43,.35);background:rgba(255,106,43,.07);padding:8px 14px;border-radius:100px}
+.tag .dot{width:7px;height:7px;border-radius:50%;background:var(--or);box-shadow:0 0 12px var(--or)}
+h1,h2,h3{font-family:Grotesk,Inter,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.02;text-transform:uppercase}
+.it{font-family:Serif,Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;color:var(--or)}
+.or{color:var(--or)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(180deg,#ff7a3f,#ff5a1a);color:#170700;font:600 15px Mono,monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:20px 30px;border-radius:12px;box-shadow:0 0 0 1px rgba(255,160,110,.5) inset,0 18px 50px rgba(255,90,26,.35),0 0 80px rgba(255,90,26,.25);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,180,140,.7) inset,0 24px 60px rgba(255,90,26,.45),0 0 100px rgba(255,90,26,.35)}
+.btn.full{width:100%}
+.trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:20px;font:500 12px Mono,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--or)}
+section{position:relative;padding:110px 0;overflow:hidden}
+html,body{overflow-x:clip}
+.sec-head{text-align:center;max-width:820px;margin:0 auto 56px}
+.sec-head h2{font-size:clamp(34px,5vw,58px);margin-top:18px}
+.sec-head p{color:var(--mut);margin-top:18px;font-size:18px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:18px}
+
+/* topbar */
+.top{position:sticky;top:0;z-index:50;background:rgba(7,7,8,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{font:700 20px Grotesk;letter-spacing:-.01em}
+.brand b span{color:var(--or)}
+.brand small{font:500 11px Mono;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.brand small img{width:16px;height:16px}
+.top .mini{padding:12px 18px;font-size:12.5px;border-radius:10px}
+.top .pr{font:500 12.5px Mono;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+@media(max-width:760px){.top .pr{display:none}.brand small{display:none}}
+
+/* hero */
+.hero{padding:70px 0 90px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;position:relative}
+.hero h1{font-size:clamp(40px,5.4vw,70px);margin-top:26px}
+.hero h1 .it{font-size:1.12em;line-height:.9}
+.hero .lead{color:#cfc9c0;font-size:19px;margin-top:24px;max-width:560px}
+.hero .lead b{color:var(--tx)}
+.pricebox{display:flex;align-items:stretch;margin-top:34px;max-width:470px;border-radius:16px;overflow:hidden;border:1px solid var(--line2)}
+.pricebox .l{flex:1;padding:18px 22px;background:var(--card)}
+.pricebox .l small{display:block;font:500 11.5px Mono;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.pricebox .l strong{font:700 48px/1.05 Grotesk;letter-spacing:-.02em}
+.pricebox .l strong sup{font-size:.45em;vertical-align:.9em;margin-right:4px;color:var(--mut)}
+.pricebox .r{width:170px;padding:18px;background:linear-gradient(160deg,#ff7a3f,#e3480e);color:#1a0800;display:flex;flex-direction:column;justify-content:center}
+.pricebox .r b{font:700 24px/1.05 Grotesk;text-transform:uppercase}
+.pricebox .r small{font:500 11px Mono;letter-spacing:.08em;text-transform:uppercase;margin-top:6px;opacity:.8}
+.hero .cta{margin-top:24px}
+.fan{position:relative;height:640px}
+.fan figure{position:absolute;width:300px;aspect-ratio:4/5;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.fan figure:nth-child(1){left:2%;top:90px;transform:rotate(-9deg)}
+.fan figure:nth-child(2){left:30%;top:10px;z-index:3;width:330px;transform:rotate(1deg);box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 0 1px rgba(255,160,110,.35),0 0 120px rgba(255,90,26,.28)}
+.fan figure:nth-child(3){right:0;top:120px;transform:rotate(9deg)}
+.fan .badge{position:absolute;z-index:5;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;background:rgba(10,10,12,.9)}
+.chatpill{position:absolute;z-index:6;background:rgba(17,17,20,.92);border:1px solid var(--line2);backdrop-filter:blur(10px);border-radius:14px;padding:12px 16px;font-size:13.5px;box-shadow:0 20px 50px rgba(0,0,0,.5);max-width:250px}
+.chatpill .who{font:500 10.5px Mono;letter-spacing:.1em;color:var(--or3);text-transform:uppercase;margin-bottom:4px;display:block}
+@media(max-width:960px){.hero .wrap{grid-template-columns:1fr}.fan{height:520px;margin-top:10px}.fan figure{width:220px}.fan figure:nth-child(2){width:250px;left:26%}}
+@media(max-width:520px){.fan{height:420px}.fan figure{width:170px}.fan figure:nth-child(2){width:200px;left:22%}.chatpill{display:none}}
+
+/* marquee */
+.marq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:20px 0}
+.marq .tr{display:flex;gap:46px;width:max-content;animation:mq 40s linear infinite;font:700 26px Grotesk;text-transform:uppercase;color:#d8d2c9}
+.marq .tr span:nth-child(even){color:var(--or);font:400 italic 28px Serif;text-transform:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{padding:30px 22px;text-align:center;border:1px solid rgba(255,106,43,.25);background:linear-gradient(180deg,rgba(255,106,43,.08),rgba(255,106,43,.01));border-radius:16px}
+.stat b{display:block;font:700 54px/1 Grotesk;color:var(--or)}
+.stat span{display:block;margin-top:10px;font:500 12px Mono;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* dores */
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pain{padding:30px}
+.pain .n{font:500 12px Mono;color:var(--or);letter-spacing:.14em}
+.pain h3{font-size:22px;margin:14px 0 10px;text-transform:none;letter-spacing:-.01em;line-height:1.2}
+.pain p{color:var(--mut);font-size:16px}
+@media(max-width:860px){.pains{grid-template-columns:1fr}}
+
+/* galeria */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gal figure{border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--line);background:#000}
+.gal figure img{transition:transform .5s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figure.big{grid-column:span 2;grid-row:span 2}
+.gal figcaption{position:absolute;left:10px;top:10px;font:500 10.5px Mono;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);padding:6px 10px;border-radius:8px;color:#e9e3da}
+.tile{grid-column:span 2;border-radius:16px;border:1px solid rgba(255,106,43,.4);background:radial-gradient(100% 120% at 0% 0%,rgba(255,106,43,.2),rgba(255,106,43,.02) 60%),#0e0e11;padding:34px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
+.tile h3{font-size:clamp(28px,3vw,40px)}
+.tile p{color:var(--mut)}
+.galnote{margin-top:22px;text-align:center;color:var(--dim);font-size:14px}
+.duo{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.duo span{font:500 12px Mono;letter-spacing:.1em;text-transform:uppercase;padding:10px 16px;border-radius:100px;border:1px solid var(--line2);color:var(--mut)}
+.duo span b{color:var(--or)}
+@media(max-width:860px){.gal{grid-template-columns:repeat(2,1fr)}.gal figure.big{grid-column:span 2;grid-row:auto}}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{padding:32px 28px;position:relative;overflow:hidden}
+.step:before{counter-increment:s;content:"0" counter(s);font:700 84px/1 Grotesk;color:rgba(255,106,43,.14);position:absolute;right:18px;top:10px}
+.step .k{font:500 12px Mono;letter-spacing:.12em;color:var(--or3);text-transform:uppercase}
+.step h3{font-size:26px;margin:16px 0 12px}
+.step p{color:var(--mut);font-size:16px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+
+/* chat demo */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.chat{padding:22px;border-radius:22px;background:#0f0f12;border:1px solid var(--line2);box-shadow:0 40px 100px rgba(0,0,0,.5),0 0 120px rgba(255,90,26,.08)}
+.chat .bar{display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line);font:500 12px Mono;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.chat .bar i{width:10px;height:10px;border-radius:50%;background:#2c2c33;display:inline-block}
+.chat .bar em{margin-left:auto;font-style:normal;color:var(--or3)}
+.msg{margin-top:16px;font-size:15px;line-height:1.55}
+.msg.u{margin-left:auto;max-width:86%;background:#1d1d22;border:1px solid var(--line2);padding:14px 16px;border-radius:14px 14px 4px 14px}
+.msg.a{max-width:94%}
+.msg.a .who{font:500 11px Mono;letter-spacing:.1em;color:var(--or);text-transform:uppercase;display:block;margin-bottom:8px}
+.msg.a ol{padding-left:20px;color:#d9d3ca}
+.msg.a ol li{margin:4px 0}
+.check{margin-top:14px;display:inline-flex;gap:8px;align-items:center;font:500 12px Mono;letter-spacing:.06em;color:var(--ok);background:rgba(95,211,154,.08);border:1px solid rgba(95,211,154,.3);padding:8px 12px;border-radius:8px}
+.demo ul{list-style:none;margin-top:26px}
+.demo ul li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;color:#d5cfc6}
+.demo ul li:before{content:"→";color:var(--or);font-family:Mono}
+@media(max-width:900px){.demo{grid-template-columns:1fr}}
+
+/* módulos */
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mod{padding:28px}
+.mod .k{font:500 12px Mono;letter-spacing:.12em;color:var(--or);text-transform:uppercase}
+.mod h3{font-size:24px;margin:12px 0 16px}
+.mod ul{list-style:none}
+.mod li{padding:9px 0;border-top:1px dashed var(--line2);color:#d0cac1;font-size:15.5px;display:flex;justify-content:space-between;gap:12px}
+.mod li small{font:500 11px Mono;color:var(--dim);white-space:nowrap;padding-top:3px}
+.mod.bonus{border-color:rgba(255,106,43,.45);background:linear-gradient(180deg,rgba(255,106,43,.09),rgba(255,106,43,.02))}
+@media(max-width:860px){.mods{grid-template-columns:1fr}}
+
+/* ética */
+.ethic{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.ethic h2{font-size:clamp(32px,4.4vw,52px)}
+.ethic p{color:var(--mut);margin-top:18px}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rule{padding:18px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:15px;display:flex;gap:12px;align-items:flex-start}
+.rule b{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:700 14px Inter}
+.rule.no b{background:rgba(255,107,107,.12);color:var(--no)}
+.rule.yes b{background:rgba(95,211,154,.12);color:var(--ok)}
+@media(max-width:900px){.ethic{grid-template-columns:1fr}.rules{grid-template-columns:1fr}}
+
+/* quem */
+.who{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.who .card{padding:34px}
+.who h3{font-size:30px;margin-bottom:14px}
+.who p{color:var(--mut)}
+.who ul{list-style:none;margin-top:18px}
+.who li{padding:8px 0;display:flex;gap:12px;color:#d6d0c7}
+.who li:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--or);margin-top:10px}
+.fit li.y:before{content:"✓";width:auto;height:auto;background:none;color:var(--ok);margin-top:0;font-weight:700}
+.fit li.n:before{content:"✕";width:auto;height:auto;background:none;color:var(--no);margin-top:0;font-weight:700}
+@media(max-width:860px){.who{grid-template-columns:1fr}}
+
+/* oferta */
+.offer{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
+.inc{padding:34px}
+.inc h3{font-size:26px;margin-bottom:10px}
+.inc ul{list-style:none;margin-top:12px}
+.inc li{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);color:#ddd7ce}
+.inc li:before{content:"✓";color:var(--or);font-weight:700}
+.buy{padding:36px;border-radius:22px;position:relative;border:1px solid rgba(255,106,43,.55);background:radial-gradient(120% 80% at 50% 0%,rgba(255,106,43,.18),rgba(255,106,43,.02) 60%),#0e0e11;box-shadow:0 0 120px rgba(255,90,26,.18)}
+.buy .tag{margin-bottom:22px}
+.buy .price{font:700 92px/1 Grotesk;letter-spacing:-.03em}
+.buy .price sup{font-size:.36em;vertical-align:1.2em;color:var(--mut);margin-right:6px}
+.buy .sub{color:var(--mut);font-size:15px;margin:10px 0 26px}
+.buy .g{display:flex;gap:14px;align-items:flex-start;margin-top:22px;padding:16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:14.5px;color:#cfc9c0}
+.buy .g svg{flex:none;margin-top:2px}
+.bump{margin-top:16px;font-size:14px;color:var(--mut);text-align:center}
+.bump b{color:var(--or3)}
+@media(max-width:900px){.offer{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line);padding:22px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font:600 18px Inter}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font:500 22px Mono;color:var(--or)}
+.faq details[open] summary:after{content:"−"}
+.faq details p{color:var(--mut);margin-top:12px}
+
+/* final */
+.final{text-align:center;padding:130px 0;overflow:hidden}
+.final h2{font-size:clamp(40px,6vw,80px)}
+.final p{color:var(--mut);margin:20px auto 36px;max-width:560px}
+footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;flex-direction:column;gap:12px}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
+.fan figure img{width:100%;height:100%;object-fit:cover}
+/* pop-up do kit */
+.up{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,3,4,.78);backdrop-filter:blur(8px)}
+.up.on{display:flex;animation:upf .25s ease}
+@keyframes upf{from{opacity:0}to{opacity:1}}
+.upb{position:relative;width:100%;max-width:860px;max-height:calc(100vh - 24px);overflow:auto;border-radius:24px;border:1px solid rgba(255,106,43,.5);background:radial-gradient(90% 70% at 100% 0%,rgba(255,106,43,.2),rgba(255,106,43,0) 60%),#0d0d10;box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 120px rgba(255,90,26,.18);display:grid;grid-template-columns:.9fr 1.1fr;animation:upi .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes upi{from{transform:translateY(18px) scale(.97)}to{transform:none}}
+.upx{position:absolute;top:14px;right:14px;z-index:2;width:40px;height:40px;border-radius:10px;border:1px solid var(--line2);background:rgba(0,0,0,.4);color:var(--tx);font:500 20px Inter;cursor:pointer}
+.upv{padding:24px 22px;border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0));display:flex;flex-direction:column;justify-content:center;gap:10px}
+.wa{border-radius:18px;background:#0b141a;border:1px solid #1f2c33;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.wa .h{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #1f2c33;font:600 13.5px Inter}
+.wa .h i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#ff7a3f,#c2410c);display:grid;place-items:center;font:700 12px Inter;font-style:normal;color:#170700}
+.wa .h small{display:block;font:400 11px Inter;color:#8696a0}
+.wa p{font-size:12.5px;line-height:1.42;padding:7px 10px;border-radius:10px;margin-top:8px;max-width:90%}
+.wa .in{background:#202c33}
+.wa .out{background:#005c4b;margin-left:auto}
+.wa .t{display:block;font-size:10px;color:rgba(255,255,255,.55);text-align:right;margin-top:3px}
+.upc{padding:26px 30px 20px}
+.upc h3{font-size:clamp(24px,2.8vw,32px);margin:12px 0 8px}
+.upc>p{color:var(--mut);font-size:14.5px;line-height:1.5}
+.upc ul{list-style:none;margin:10px 0 12px}
+.upc li{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:#ddd7ce}
+.upc li:before{content:"✓";color:var(--or);font-weight:700}
+.upp{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.upp b{font:700 40px/1 Grotesk;letter-spacing:-.02em}
+.upp b sup{font-size:.4em;vertical-align:1em;color:var(--mut);margin-right:4px}
+.upp span{font:500 12px Mono;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.upp em{font-style:normal;color:var(--or3)}
+.upno{display:block;width:100%;margin-top:6px;background:none;border:0;color:var(--mut);font:500 14px Inter;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px}
+.upno:hover{color:var(--tx)}
+.upnote{margin-top:2px;text-align:center;font-size:12px;color:var(--dim)}
+@media(max-height:700px){.upc>p{display:none}.upnote{display:none}.upc{padding-top:20px}}
+@media(max-width:760px) and (max-height:700px){.upc li{padding:5px 0;font-size:14px}.upc h3{font-size:23px}.upp b{font-size:34px}.upc .btn{padding:15px 16px}}
+@media(max-width:420px){.upc .btn{white-space:nowrap;letter-spacing:.02em;font-size:12.5px;padding-inline:12px}}
+@media(max-width:760px){.upb{grid-template-columns:1fr}.upv{display:none}.upc{padding:26px 20px 18px}.upc h3{margin-top:12px;padding-right:40px}.btn{letter-spacing:.04em;padding:18px 20px;font-size:14px}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <b>Jus<span>Pronto</span></b>
+      <small>por <img src="assets/img/onblue-icone.png" alt=""> onblue</small>
+    </a>
+    <span class="pr">Claude + ChatGPT para advocacia · R$ 87 · pagamento único</span>
+    <a class="btn mini js-checkout" href="#comprar">Quero o JusPronto →</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="glow" style="width:620px;height:620px;right:-120px;top:-60px;background:rgba(255,90,26,.22)"></div>
+  <div class="glow" style="width:380px;height:380px;left:-160px;top:340px;background:rgba(255,90,26,.12)"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag"><span class="dot"></span>Claude + ChatGPT para advogados</span>
+      <h1>Seu Instagram jurídico <span class="it">pronto</span> toda semana. <span class="or">Sem designer.</span></h1>
+      <p class="lead">Um passo a passo para configurar o <b>Claude</b> com a base do seu escritório e criar <b>planejamento, roteiros, legendas e artes profissionais</b>, com fotos geradas no <b>ChatGPT</b>. Tudo dentro das regras de publicidade da OAB.</p>
+      <div class="pricebox">
+        <div class="l"><small>Pagamento único · 1 ano de acesso</small><strong><sup>R$</sup>87</strong></div>
+        <div class="r"><b>Acesso<br>imediato</b><small>Pix ou até 12x</small></div>
+      </div>
+      <div class="cta"><a class="btn js-checkout" href="#comprar">Quero o JusPronto por R$ 87 →</a></div>
+      <div class="trust"><span>7 dias de garantia</span><span>Compra segura</span><span>Sem mensalidade</span></div>
+    </div>
+    <div class="fan">
+      <figure><img src="assets/img/arte-pensao.webp" alt="Arte de exemplo: Pensão alimentícia" width="760" height="950"></figure>
+      <figure><img src="assets/img/arte-bancario.webp" alt="Arte de exemplo: tarifa bancária" width="760" height="950"></figure>
+      <figure><img src="assets/img/arte-uniao-estavel.webp" alt="Arte de exemplo: união estável" width="760" height="950"></figure>
+      <div class="chatpill" style="left:-10px;top:20px"><span class="who">Você → Claude</span>Monte a arte do post sobre tarifa bancária com a foto anexada.</div>
+      <div class="chatpill" style="right:-6px;bottom:70px"><span class="who">Claude</span>Pronto. Checagem OAB: ok ✓</div>
+      <span class="tag badge"><span class="dot"></span>Artes feitas com o método</span>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="tr">
+  <span>Trabalhista</span><span>Previdenciário</span><span>Família</span><span>Consumidor</span><span>Bancário</span><span>Civil</span><span>Criminal</span><span>Tributário</span><span>Imobiliário</span><span>Saúde</span><span>Empresarial</span><span>Sucessões</span>
+  <span>Trabalhista</span><span>Previdenciário</span><span>Família</span><span>Consumidor</span><span>Bancário</span><span>Civil</span><span>Criminal</span><span>Tributário</span><span>Imobiliário</span><span>Saúde</span><span>Empresarial</span><span>Sucessões</span>
+</div></div>
+
+<!-- NÚMEROS -->
+<section style="padding:80px 0">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b>13</b><span>Aulas curtas</span></div>
+      <div class="stat"><b>53</b><span>Prompts prontos</span></div>
+      <div class="stat"><b>7</b><span>Arquivos de base</span></div>
+      <div class="stat"><b>1h</b><span>Por semana</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DORES -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag"><span class="dot"></span>O problema</span>
+      <h2>Você estudou Direito. <span class="it">Não design.</span></h2>
+      <p>E o perfil do escritório acaba parado por semanas, ou cheio de post genérico que não parece seu.</p>
+    </div>
+    <div class="pains">
+      <div class="card pain reveal"><span class="n mono">01 · Tempo</span><h3>Entre prazo e audiência, o post fica para depois.</h3><p>E o "depois" vira um mês sem publicar nada.</p></div>
+      <div class="card pain reveal"><span class="n mono">02 · Visual</span><h3>Arte de template pronto, igual à de todo mundo.</h3><p>Ou um orçamento de agência que não cabe no escritório agora.</p></div>
+      <div class="card pain reveal"><span class="n mono">03 · Ética</span><h3>Medo de publicar algo que fere o Provimento 205.</h3><p>"Consulta grátis", "ganhe sua causa"… o que pode e o que não pode?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section>
+  <div class="glow" style="width:700px;height:500px;left:50%;top:30%;transform:translateX(-50%);background:rgba(255,90,26,.10)"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag"><span class="dot"></span>Resultado</span>
+      <h2>Artes que parecem de <span class="it">agência.</span></h2>
+      <p>Fotos geradas com IA, texto e acabamento montados no Claude, seguindo os prompts do curso. É isso que você aprende a fazer.</p>
+    </div>
+    <div class="gal">
+      <figure class="big reveal"><img src="assets/img/arte-dia-da-justica.webp" alt="Arte Dia da Justiça" loading="lazy"><figcaption>Data comemorativa</figcaption></figure>
+      <figure class="reveal"><img src="assets/img/arte-trabalho.webp" alt="Arte direito do trabalho" loading="lazy"><figcaption>Trabalhista</figcaption></figure>
+      <figure class="reveal"><img src="assets/img/arte-intimacao.webp" alt="Arte intimação" loading="lazy"><figcaption>Orientação</figcaption></figure>
+      <figure class="reveal"><img src="assets/img/arte-consumidor.webp" alt="Arte direito do consumidor" loading="lazy"><figcaption>Capa de carrossel</figcaption></figure>
+      <figure class="reveal"><img src="assets/img/arte-pensao.webp" alt="Arte pensão alimentícia" loading="lazy"><figcaption>Família</figcaption></figure>
+      <figure class="reveal"><img src="assets/img/arte-bancario.webp" alt="Arte bancário" loading="lazy"><figcaption>Bancário</figcaption></figure>
+      <figure class="reveal"><img src="assets/img/arte-uniao-estavel.webp" alt="Arte união estável" loading="lazy"><figcaption>Família</figcaption></figure>
+      <div class="tile reveal"><span class="tag"><span class="dot"></span>Sua vez</span><h3>O próximo post é <span class="it">o seu.</span></h3><p>Com a sua foto, a sua área e o seu tom de voz.</p><a class="btn js-checkout" href="#comprar">Quero criar as minhas →</a></div>
+    </div>
+    <div class="duo"><span><b>Claude</b> · estratégia, texto e montagem</span><span><b>ChatGPT</b> · fotos e cenas</span><span><b>Você</b> · revisa e publica</span></div>
+    <p class="galnote">Pessoas, nomes e números de OAB das artes de exemplo são fictícios.</p>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag"><span class="dot"></span>Como funciona</span>
+      <h2>Configura uma vez. <span class="it">Usa toda semana.</span></h2>
+    </div>
+    <div class="steps">
+      <div class="card step reveal"><span class="k">Configura</span><h3>O Claude aprende o seu escritório</h3><p>Você cria um Projeto no Claude e sobe a base pronta: ficha do escritório, tom de voz, regras da OAB, temas e identidade visual.</p></div>
+      <div class="card step reveal"><span class="k">Pede</span><h3>Prompts prontos para cada formato</h3><p>Calendário do mês, carrossel, reels, legenda, artigo e arte. Copia, troca os campos e cola.</p></div>
+      <div class="card step reveal"><span class="k">Publica</span><h3>Arte pronta e checagem OAB</h3><p>O ChatGPT gera a foto, o Claude monta a arte e confere a ética antes de você publicar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section>
+  <div class="wrap demo">
+    <div class="chat reveal">
+      <div class="bar"><i></i><i></i><i></i> Projeto · Meu Escritório <em>Claude</em></div>
+      <div class="msg u">Crie um carrossel de 7 slides sobre "o que eu recebo se for demitido sem justa causa".</div>
+      <div class="msg a"><span class="who">Claude</span>
+        <ol>
+          <li><b>Capa:</b> Fui demitido. O que eu recebo?</li>
+          <li><b>Contexto:</b> quando a empresa encerra o contrato sem falta grave…</li>
+          <li><b>Saldo de salário</b> e 13º proporcional</li>
+          <li><b>Férias</b> vencidas e proporcionais + 1/3</li>
+          <li><b>Aviso prévio:</b> 30 dias + 3 por ano trabalhado</li>
+          <li><b>Atenção:</b> confira tudo no termo de rescisão</li>
+          <li><b>Fechamento:</b> salve e envie para quem precisa</li>
+        </ol>
+        <span class="check">✓ Checagem OAB: ok · sem oferta, sem promessa, sem valores</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="tag"><span class="dot"></span>Na prática</span>
+      <h2 style="font-size:clamp(32px,4.2vw,50px);margin-top:18px">Ele já sabe quem você é <span class="it">antes</span> de você pedir.</h2>
+      <ul>
+        <li>Escreve no seu tom, sem juridiquês</li>
+        <li>Usa as suas áreas, a sua cidade e o seu público</li>
+        <li>Marca [CONFERIR] onde houver referência legal a checar</li>
+        <li>Recusa promessa de resultado, preço e captação</li>
+        <li>Monta a arte no padrão visual do seu perfil</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULOS -->
+<section id="conteudo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag"><span class="dot"></span>O que tem dentro</span>
+      <h2>Do zero ao <span class="it">post publicado.</span></h2>
+      <p>Aulas curtas com a tela gravada, prompts com botão de copiar e a base de referências pronta para subir no Claude.</p>
+    </div>
+    <div class="mods">
+      <div class="card mod reveal"><span class="k">Módulo 1</span><h3>Comece aqui</h3><ul>
+        <li>Criando a conta e conhecendo o Claude<small>5 min</small></li>
+        <li>Instruções da conta: o Claude falando como você<small>4 min</small></li>
+        <li>O Projeto "Meu Escritório" e a base de referências<small>7 min</small></li>
+        <li>Método PEDIR e a sua biblioteca de prompts<small>6 min</small></li></ul></div>
+      <div class="card mod reveal"><span class="k">Módulo 2</span><h3>Conteúdo</h3><ul>
+        <li>Pilares e calendário do mês em 10 minutos<small>6 min</small></li>
+        <li>Carrossel e post que as pessoas salvam<small>7 min</small></li>
+        <li>Reels e stories sem travar na câmera<small>6 min</small></li>
+        <li>Legendas, artigos e o resto das redes<small>5 min</small></li></ul></div>
+      <div class="card mod reveal"><span class="k">Módulo 3</span><h3>Artes sem designer</h3><ul>
+        <li>Sua identidade visual em 15 minutos<small>6 min</small></li>
+        <li>Fotos profissionais com o ChatGPT<small>6 min</small></li>
+        <li>Criando artes e carrosséis no Claude<small>8 min</small></li>
+        <li>Template fixo: nunca mais começar do zero<small>5 min</small></li></ul></div>
+      <div class="card mod reveal"><span class="k">Módulo 4 · Base</span><h3>Ética, rotina e arquivos</h3><ul>
+        <li>Checagem OAB e o ritual de 1 hora por semana<small>6 min</small></li>
+        <li>Biblioteca com 53 prompts organizados<small>copiar</small></li>
+        <li>7 arquivos de base para o Projeto do Claude<small>.md</small></li>
+        <li>Banco de temas para 8 áreas do direito<small>.md</small></li></ul></div>
+      <div class="card mod bonus reveal" style="grid-column:1/-1"><span class="k">Opcional no checkout · + R$ 37</span><h3>Kit Atendimento no WhatsApp</h3><ul>
+        <li>Saudação, ausência e respostas rápidas do WhatsApp Business<small>aula</small></li>
+        <li>Triagem do primeiro contato e follow-up dentro do Provimento 205<small>8 prompts</small></li>
+        <li>Prompt base de recepcionista virtual ética (sem consulta pelo chat)<small>modelo</small></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉTICA -->
+<section>
+  <div class="wrap ethic">
+    <div class="reveal">
+      <span class="tag"><span class="dot"></span>Provimento 205/2021</span>
+      <h2 style="margin-top:18px">Ética <span class="it">embutida</span> no seu Claude.</h2>
+      <p>A base de referências traz um resumo das regras de publicidade da advocacia e uma checagem que o Claude faz em todo conteúdo. Você publica com mais segurança, sem decorar o provimento.</p>
+      <p style="font-size:14px;color:var(--dim)">Material de apoio. Não substitui a leitura da norma nem a orientação da sua seccional.</p>
+    </div>
+    <div class="rules reveal">
+      <div class="rule yes"><b>✓</b>Conteúdo informativo e educativo</div>
+      <div class="rule no"><b>✕</b>Promessa de resultado ou prazo</div>
+      <div class="rule yes"><b>✓</b>Impulsionar posts que não ofertam serviço</div>
+      <div class="rule no"><b>✕</b>Honorários, gratuidade ou desconto</div>
+      <div class="rule yes"><b>✓</b>Fotos, vídeos e lives informativas</div>
+      <div class="rule no"><b>✕</b>"O melhor", comparação e autopromoção</div>
+      <div class="rule yes"><b>✓</b>Chatbot só para o primeiro contato</div>
+      <div class="rule no"><b>✕</b>Casos, clientes, vitórias e ostentação</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUEM ENSINA -->
+<section>
+  <div class="wrap who">
+    <div class="card reveal">
+      <span class="tag"><span class="dot"></span>Quem ensina</span>
+      <h3 style="margin-top:18px">Ian Santiago e Mateus Bitencourt</h3>
+      <p>Sócios da NX Digital, empresa de atendimento e IA no WhatsApp. O mesmo uso de IA que a gente aplica no dia a dia, organizado para a rotina de um escritório de advocacia.</p>
+      <ul><li>Parceira oficial da Meta</li><li>Mais de 700 empresas atendidas, incluindo escritórios de advocacia</li><li>Produção diária de conteúdo e artes com IA</li></ul>
+    </div>
+    <div class="card fit reveal">
+      <h3>É para você se</h3>
+      <ul><li class="y">Você advoga sozinho(a) ou em escritório pequeno</li><li class="y">Quer constância no Instagram sem contratar agência agora</li><li class="y">Topa dedicar 1 hora por semana ao conteúdo</li></ul>
+      <h3 style="margin-top:26px">Não é para você se</h3>
+      <ul><li class="n">Procura post que prometa cliente ou "fechar contrato"</li><li class="n">Quer publicar sem revisar o que a IA escreveu</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section id="comprar">
+  <div class="glow" style="width:700px;height:700px;right:-200px;top:0;background:rgba(255,90,26,.14)"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag"><span class="dot"></span>A oferta</span>
+      <h2>Tudo que você recebe. <span class="it">Por R$ 87, uma vez.</span></h2>
+    </div>
+    <div class="offer">
+      <div class="card inc reveal">
+        <h3>JusPronto</h3>
+        <ul>
+          <li>13 aulas curtas com a tela gravada, clique por clique</li>
+          <li>Biblioteca com 53 prompts para conteúdo, artes e rotina</li>
+          <li>Base de referências pronta para o Projeto do Claude</li>
+          <li>Regras de publicidade da OAB com checagem automática</li>
+          <li>Fluxo Claude + ChatGPT para artes com foto profissional</li>
+          <li>Banco de temas para 8 áreas do direito</li>
+          <li>Ritual de 1 hora por semana e templates de arte</li>
+          <li>1 ano de acesso à área de membros</li>
+        </ul>
+      </div>
+      <div class="buy reveal">
+        <span class="tag"><span class="dot"></span>Pagamento único</span>
+        <div class="price"><sup>R$</sup>87</div>
+        <p class="sub">À vista no Pix ou parcelado no cartão em até 12x. Acesso por e-mail logo após a confirmação.</p>
+        <a class="btn full js-checkout" href="#comprar">Quero o JusPronto →</a>
+        <div class="g"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff6a2b" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>7 dias de garantia.</b> Se não for para você, peça o reembolso dentro do prazo e devolvemos 100%.</span></div>
+        <p class="bump">No checkout você pode adicionar o <b>Kit Atendimento no WhatsApp</b> por + R$ 37. Opcional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Perguntas <span class="it">frequentes</span></h2></div>
+    <div class="faq">
+      <details><summary>Preciso pagar o Claude e o ChatGPT?</summary><p>Não para começar. Os dois têm plano gratuito, com limites de uso, e dá para fazer todas as aulas com eles. Quando você publicar toda semana, o Claude Pro (cerca de US$ 20 por mês, cobrado em dólar) dá mais uso e libera recursos de design. As assinaturas são contratadas direto com a Anthropic e a OpenAI, fora do JusPronto.</p></details>
+      <details><summary>O Claude cria imagens?</summary><p>O Claude não gera fotos. Ele monta as artes: texto, tipografia, cores, luz e acabamento, usando a sua foto ou uma imagem gerada no ChatGPT. Por isso o curso ensina a usar os dois juntos.</p></details>
+      <details><summary>Funciona para a minha área do direito?</summary><p>Sim. A base tem temas para trabalhista, previdenciário, família, consumidor, civil e imobiliário, criminal, tributário e empresarial, e saúde. Você ajusta a ficha do escritório para a sua área.</p></details>
+      <details><summary>O conteúdo segue as regras da OAB?</summary><p>O Claude é configurado com um resumo do Provimento 205/2021 e faz uma checagem em cada conteúdo. Mesmo assim, a responsabilidade pelo que é publicado é sua: revise sempre e, em caso de dúvida, consulte a sua seccional.</p></details>
+      <details><summary>Posso usar dados dos meus clientes?</summary><p>Não precisa e não deve. Conteúdo de redes não usa nenhum dado real, e o curso mostra como anonimizar qualquer texto antes de pedir ajuda à IA.</p></details>
+      <details><summary>Preciso saber mexer com tecnologia?</summary><p>Não. Se você usa WhatsApp e e-mail, consegue. As aulas mostram cada clique com a tela gravada.</p></details>
+      <details><summary>Como recebo o acesso?</summary><p>Logo após a confirmação do pagamento você recebe um e-mail. No primeiro acesso à área de membros, informe o e-mail da compra, confirme o código que chega por e-mail e crie a sua senha.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="grid-bg"></div>
+  <div class="glow" style="width:800px;height:500px;left:50%;top:40%;transform:translateX(-50%);background:rgba(255,90,26,.18)"></div>
+  <div class="wrap" style="position:relative">
+    <span class="tag"><span class="dot"></span>Comece hoje</span>
+    <h2 style="margin-top:22px">O próximo post do seu escritório <span class="it">já pode sair esta semana.</span></h2>
+    <p>Configure o Claude uma vez e tenha conteúdo, roteiro e arte prontos para revisar e publicar.</p>
+    <a class="btn js-checkout" href="#comprar">Quero o JusPronto por R$ 87 →</a>
+    <div class="trust" style="justify-content:center"><span>7 dias de garantia</span><span>Acesso imediato</span><span>Pix ou até 12x</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <a class="brand" href="#"><b>Jus<span>Pronto</span></b><small>por <img src="assets/img/onblue-icone.png" alt=""> onblue</small></a>
+      <span><a href="membros/login.html" style="color:var(--or3)">Área do aluno</a> · NX Netscale Ltda · CNPJ 59.935.008/0001-92 · Tubarão/SC</span>
+    </div>
+    <p>Claude é marca da Anthropic. ChatGPT é marca da OpenAI. O JusPronto é um produto educacional independente, sem vínculo, patrocínio ou endosso dessas empresas. O material é de apoio e não substitui a leitura das normas da OAB nem a orientação da sua seccional. Pessoas, nomes e inscrições nas artes de exemplo são fictícios.</p>
+  </div>
+</footer>
+
+
+<!-- POP-UP: Kit Atendimento no WhatsApp (antes do checkout) -->
+<div class="up" id="up" role="dialog" aria-modal="true" aria-labelledby="up-t">
+  <div class="upb">
+    <button class="upx" type="button" data-up-close aria-label="Fechar">×</button>
+    <div class="upv">
+      <span class="tag"><span class="dot"></span>Só nesta tela</span>
+      <div class="wa">
+        <div class="h"><i>AD</i><div>Escritório · WhatsApp Business<small>mensagem automática</small></div></div>
+        <p class="in">Boa noite! Fui demitida e queria saber dos meus direitos.<span class="t">21:47</span></p>
+        <p class="out">Olá! Aqui é a assistente do escritório. Nosso atendimento é de seg. a sex., das 9h às 18h. Pode me dizer seu nome e um resumo do assunto?<span class="t">21:47</span></p>
+        <p class="out">Obrigada! Uma advogada vai te chamar amanhã cedo para agendar uma conversa.<span class="t">21:48</span></p>
+      </div>
+      <p style="font-size:12.5px;color:var(--dim);text-align:center">Acolhe, organiza e agenda. Sem dar consulta pelo chat.</p>
+    </div>
+    <div class="upc">
+      <span class="tag"><span class="dot"></span>Adicione ao seu pedido</span>
+      <h3 id="up-t">Kit Atendimento no <span class="it">WhatsApp</span></h3>
+      <p>Deixe o WhatsApp do escritório pronto para receber os contatos que o Instagram trouxer, dentro do Provimento 205/2021.</p>
+      <ul>
+        <li>Saudação e ausência do WhatsApp Business</li>
+        <li>Respostas rápidas: agenda, documentos, reunião</li>
+        <li>Triagem do primeiro contato por área</li>
+        <li>Follow-up e recepcionista virtual ética</li>
+      </ul>
+      <div class="upp"><b><sup>+R$</sup>37</b><span>JusPronto + Kit: <em>R$ 124</em> · pagamento único</span></div>
+      <a class="btn full" id="up-sim" href="#comprar">Sim, quero adicionar o kit →</a>
+      <button class="upno" type="button" id="up-nao">Não, quero só o JusPronto por R$ 87</button>
+      <p class="upnote">7 dias de garantia nos dois. Você é levado ao checkout seguro.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== Coloque aqui o link do checkout (Cakto) =====
+const CHECKOUT_URL     = "https://pay.cakto.com.br/365hibb_1407299"; // só o JusPronto (R$ 87)
+const CHECKOUT_URL_KIT = "https://pay.cakto.com.br/3ae9pd8";          // JusPronto + Kit Atendimento (R$ 124)
+{
+  const up = document.getElementById('up');
+  let lastFocus = null;
+  const ir = (url) => {
+    const q = location.search ? location.search.slice(1) : '';   // repassa UTMs para o checkout
+    if (!url) { fechar(); location.hash = 'comprar'; return; }
+    location.href = q ? url + (url.includes('?') ? '&' : '?') + q : url;
+  };
+  const abrir = (e) => { e.preventDefault(); lastFocus = document.activeElement; up.classList.add('on'); document.body.style.overflow = 'hidden'; up.querySelector('.upb').scrollTop = 0; document.getElementById('up-sim').focus({ preventScroll: true }); };
+  const fechar = () => { up.classList.remove('on'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
+  document.querySelectorAll('.js-checkout').forEach(a => a.addEventListener('click', abrir));
+  document.getElementById('up-sim').addEventListener('click', (e) => { e.preventDefault(); ir(CHECKOUT_URL_KIT || CHECKOUT_URL); });
+  document.getElementById('up-nao').addEventListener('click', () => ir(CHECKOUT_URL));
+  up.addEventListener('click', (e) => { if (e.target === up || e.target.closest('[data-up-close]')) fechar(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && up.classList.contains('on')) fechar(); });
+}
+// animação de entrada
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
