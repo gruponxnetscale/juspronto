@@ -262,6 +262,16 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;a
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 </style>
+<!-- Meta Pixel · JusPronto -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1464847718399972');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'JusPronto',content_ids:['juspronto'],content_type:'product',value:87,currency:'BRL'});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1464847718399972&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 
@@ -599,16 +609,18 @@ const CHECKOUT_URL_KIT = "https://pay.cakto.com.br/3ae9pd8";          // JusPron
 {
   const up = document.getElementById('up');
   let lastFocus = null;
-  const ir = (url) => {
+  const ir = (url, valor) => {
     const q = location.search ? location.search.slice(1) : '';   // repassa UTMs para o checkout
     if (!url) { fechar(); location.hash = 'comprar'; return; }
-    location.href = q ? url + (url.includes('?') ? '&' : '?') + q : url;
+    const dest = q ? url + (url.includes('?') ? '&' : '?') + q : url;
+    try { if (window.fbq) fbq('track', 'InitiateCheckout', {content_name: valor > 87 ? 'JusPronto + Kit' : 'JusPronto', content_ids: ['juspronto'], value: valor, currency: 'BRL', num_items: 1}); } catch (e) {}
+    setTimeout(() => { location.href = dest; }, 300);  // dá tempo do pixel registrar
   };
-  const abrir = (e) => { e.preventDefault(); lastFocus = document.activeElement; up.classList.add('on'); document.body.style.overflow = 'hidden'; up.querySelector('.upb').scrollTop = 0; document.getElementById('up-sim').focus({ preventScroll: true }); };
+  const abrir = (e) => { e.preventDefault(); try { if (window.fbq) fbq('trackCustom', 'AbriuOferta'); } catch (er) {} lastFocus = document.activeElement; up.classList.add('on'); document.body.style.overflow = 'hidden'; up.querySelector('.upb').scrollTop = 0; document.getElementById('up-sim').focus({ preventScroll: true }); };
   const fechar = () => { up.classList.remove('on'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
   document.querySelectorAll('.js-checkout').forEach(a => a.addEventListener('click', abrir));
-  document.getElementById('up-sim').addEventListener('click', (e) => { e.preventDefault(); ir(CHECKOUT_URL_KIT || CHECKOUT_URL); });
-  document.getElementById('up-nao').addEventListener('click', () => ir(CHECKOUT_URL));
+  document.getElementById('up-sim').addEventListener('click', (e) => { e.preventDefault(); ir(CHECKOUT_URL_KIT || CHECKOUT_URL, 124); });
+  document.getElementById('up-nao').addEventListener('click', () => ir(CHECKOUT_URL, 87));
   up.addEventListener('click', (e) => { if (e.target === up || e.target.closest('[data-up-close]')) fechar(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && up.classList.contains('on')) fechar(); });
 }
