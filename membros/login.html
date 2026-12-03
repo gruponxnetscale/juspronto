@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Entrar · JusPronto</title>
+<link rel="icon" href="../assets/img/onblue-icone.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="glow" style="width:620px;height:520px;left:50%;top:-200px;transform:translateX(-50%);background:rgba(255,90,26,.18)"></div>
+<div class="auth">
+  <div class="card">
+    <a class="brand" href="../index.html"><b>Jus<span>Pronto</span></b></a>
+
+    <!-- login -->
+    <form id="f-login">
+      <h1>Entrar na <span class="it">área do aluno</span></h1>
+      <p class="sub">Use o e-mail da compra e a sua senha. É o seu primeiro acesso? Toque em "Primeiro acesso".</p>
+      <div class="field"><label for="l-email">E-mail da compra</label><input id="l-email" type="email" placeholder="voce@email.com" autocomplete="email" required></div>
+      <div class="field"><label for="l-senha">Senha</label><input id="l-senha" type="password" placeholder="Sua senha" autocomplete="current-password" required></div>
+      <button class="btn" type="submit">Entrar</button>
+      <div class="links"><button type="button" data-go="codigo" data-modo="primeiro">Primeiro acesso</button><button type="button" data-go="codigo" data-modo="esqueci">Esqueci minha senha</button></div>
+      <div class="msg" id="m-login"></div>
+    </form>
+
+    <!-- pedir código -->
+    <form id="f-codigo" class="hide">
+      <h1 id="t-codigo">Primeiro <span class="it">acesso</span></h1>
+      <p class="sub">Informe o e-mail usado na compra. Vamos enviar um código de 6 dígitos.</p>
+      <div class="field"><label for="c-email">E-mail usado na compra</label><input id="c-email" type="email" placeholder="voce@email.com" autocomplete="email" required></div>
+      <button class="btn" type="submit">Enviar código</button>
+      <div class="links"><button type="button" data-go="login">Voltar para o login</button></div>
+      <div class="msg" id="m-codigo"></div>
+    </form>
+
+    <!-- confirmar código -->
+    <form id="f-verificar" class="hide">
+      <h1>Confira o seu <span class="it">e-mail</span></h1>
+      <p class="sub">Código enviado para <b id="v-email"></b>.</p>
+      <div class="field"><label for="v-cod">Código</label><input id="v-cod" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" required></div>
+      <button class="btn" type="submit">Confirmar código</button>
+      <div class="links"><button type="button" id="reenviar">Reenviar código</button><button type="button" data-go="login">Voltar</button></div>
+      <div class="msg" id="m-verificar"></div>
+    </form>
+
+    <!-- nova senha -->
+    <form id="f-senha" class="hide">
+      <h1>Crie a sua <span class="it">senha</span></h1>
+      <p class="sub">Mínimo de 8 caracteres.</p>
+      <div class="field"><label for="s-1">Nova senha</label><input id="s-1" type="password" placeholder="Nova senha" minlength="8" autocomplete="new-password" required></div>
+      <div class="field"><label for="s-2">Repita a senha</label><input id="s-2" type="password" placeholder="Repita a senha" minlength="8" autocomplete="new-password" required></div>
+      <button class="btn" type="submit">Salvar senha e entrar</button>
+      <div class="msg" id="m-senha"></div>
+    </form>
+
+    <p class="sub" style="margin-top:22px;font-size:13px">Não recebeu o código? Olhe a caixa de spam e as promoções. Se ainda assim não chegar, fale com o suporte.</p>
+  </div>
+</div>
+<script src="assets/config.js"></script>
+<script src="assets/supabase.min.js"></script>
+<script src="assets/auth.js"></script>
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  if (JP.demo) { location.replace("index.html"); return; }
+  const forms = ["login","codigo","verificar","senha"];
+  const show = n => forms.forEach(f => $("#f-"+f).classList.toggle("hide", f !== n));
+  const msg = (id, t, ok) => { const m = $("#m-"+id); m.textContent = t; m.className = "msg " + (ok ? "ok" : "err"); };
+  const busy = (form, on) => { const b = form.querySelector("button[type=submit]"); b.disabled = on; };
+  let emailAtual = "";
+
+  JP.session().then(s => { if (s) location.replace("index.html"); });
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-go]"); if (!b) return;
+    if (b.dataset.modo) $("#t-codigo").innerHTML = b.dataset.modo === "esqueci" ? 'Recuperar <span class="it">senha</span>' : 'Primeiro <span class="it">acesso</span>';
+    const em = $("#l-email").value; if (em) $("#c-email").value = em;
+    show(b.dataset.go);
+  });
+
+  $("#f-login").addEventListener("submit", async e => {
+    e.preventDefault(); busy(e.target, true);
+    const { error } = await JP.login($("#l-email").value, $("#l-senha").value);
+    busy(e.target, false);
+    if (error) return msg("login", "E-mail ou senha incorretos. Se é o seu primeiro acesso, toque em \"Primeiro acesso\".");
+    location.replace("index.html");
+  });
+
+  async function enviar(form) {
+    emailAtual = $("#c-email").value.trim().toLowerCase();
+    busy(form, true);
+    const { error } = await JP.enviarCodigo(emailAtual);
+    busy(form, false);
+    if (error) { msg("codigo", "Não foi possível enviar o código agora. Aguarde um minuto e tente de novo."); return false; }
+    $("#v-email").textContent = emailAtual; show("verificar"); return true;
+  }
+  $("#f-codigo").addEventListener("submit", e => { e.preventDefault(); enviar(e.target); });
+  $("#reenviar").addEventListener("click", async () => {
+    const { error } = await JP.enviarCodigo(emailAtual);
+    error ? msg("verificar", "Aguarde um minuto para pedir outro código.") : msg("verificar", "Novo código enviado.", true);
+  });
+
+  $("#f-verificar").addEventListener("submit", async e => {
+    e.preventDefault(); busy(e.target, true);
+    const { error } = await JP.confirmarCodigo(emailAtual, $("#v-cod").value);
+    busy(e.target, false);
+    if (error) return msg("verificar", "Código inválido ou expirado. Confira ou peça um novo.");
+    show("senha");
+  });
+
+  $("#f-senha").addEventListener("submit", async e => {
+    e.preventDefault();
+    const a = $("#s-1").value, b = $("#s-2").value;
+    if (a.length < 8) return msg("senha", "A senha precisa ter pelo menos 8 caracteres.");
+    if (a !== b) return msg("senha", "As senhas não são iguais.");
+    busy(e.target, true);
+    const { error } = await JP.definirSenha(a);
+    busy(e.target, false);
+    if (error) return msg("senha", "Não foi possível salvar a senha. Tente de novo.");
+    location.replace("index.html");
+  });
+})();
+</script>
+</body>
+</html>
