@@ -9,6 +9,6 @@ window.JP_CONFIG = {
   PRODUTOS_BUMP: ["juspronto-completo", "juspronto-kit"],   // libera o Kit Atendimento
   PREFIXO: "jp-",                                           // prefixo dos slugs na tabela conteudo
   CHECKOUT_BUMP_URL: "https://pay.cakto.com.br/hzoi4yd_1407303", // Kit Atendimento avulso (R$ 37)
-  SUPORTE_WHATSAPP: "",
+  SUPORTE_WHATSAPP: "554888402330",
   SUPORTE_INSTAGRAM: "onblue.shop"
 };
