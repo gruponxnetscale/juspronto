@@ -29,7 +29,7 @@
     <!-- pedir código -->
     <form id="f-codigo" class="hide">
       <h1 id="t-codigo">Primeiro <span class="it">acesso</span></h1>
-      <p class="sub">Informe o e-mail usado na compra. Vamos enviar um código de 6 dígitos.</p>
+      <p class="sub">Informe o e-mail usado na compra. Vamos enviar um código de acesso.</p>
       <div class="field"><label for="c-email">E-mail usado na compra</label><input id="c-email" type="email" placeholder="voce@email.com" autocomplete="email" required></div>
       <button class="btn" type="submit">Enviar código</button>
       <div class="links"><button type="button" data-go="login">Voltar para o login</button></div>
@@ -40,7 +40,7 @@
     <form id="f-verificar" class="hide">
       <h1>Confira o seu <span class="it">e-mail</span></h1>
       <p class="sub">Código enviado para <b id="v-email"></b>.</p>
-      <div class="field"><label for="v-cod">Código</label><input id="v-cod" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" required></div>
+      <div class="field"><label for="v-cod">Código</label><input id="v-cod" inputmode="numeric" maxlength="10" placeholder="00000000" autocomplete="one-time-code" required></div>
       <button class="btn" type="submit">Confirmar código</button>
       <div class="links"><button type="button" id="reenviar">Reenviar código</button><button type="button" data-go="login">Voltar</button></div>
       <div class="msg" id="m-verificar"></div>
